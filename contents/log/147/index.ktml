@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ktml version="0.1">
+
+<head>
+  <title>today() === daysOf(2026).at(-1)</title>
+  <id>a2a859bd-decb-4359-9dfa-9cd408555bec</id>
+  <created>2026-12-31T00:19:49+09:00</created>
+  <modified>2026-12-31T00:19:49+09:00</modified>
+</head>
+
+<body>
+  <blockcode lang="js"><![CDATA[function daysOf(year) {
+  const days = [];
+  const date = new Date(Date.UTC(year, 0, 1));
+
+  while (date.getUTCFullYear() === year) {
+    days.push(date.toISOString().slice(0, 10));
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
+
+  return days;
+}
+
+function today() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+
+  return `${y}-${m}-${d}`;
+}]]></blockcode><p>とすると、今日は</p><blockcode lang="js"><![CDATA[today() === daysOf(2026).at(-1) // true]]></blockcode><p>すなわち、2026年最後の日ですね。</p><p>今年は、私生活がひたすらに忙しく、あまり趣味的な時間を取れない一年でした。</p><p>来年は学生生活が終わり、お仕事が始まるので、また別の方角で忙しくなるのでしょうけれど……。</p><p>しかしもっと趣味的な創作と開発に時間を割けたらいいなと思っているところです。</p><p>まずは、修士論文を書き上げる必要があるのですが。</p>
+</body>
+
+</ktml>
